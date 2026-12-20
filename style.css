@@ -1,0 +1,276 @@
+/* ===== Rock Paper Scissor - style.css (compact, no-scroll version) ===== */
+
+:root {
+    --bg-1: #1e1b4b;
+    --bg-2: #4c1d95;
+    --bg-3: #be185d;
+    --card: rgba(255, 255, 255, 0.10);
+    --card-border: rgba(255, 255, 255, 0.22);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent-1: #f59e0b;
+    --accent-2: #ef4444;
+    --win: #34d399;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+    background-attachment: fixed;
+}
+
+/* The whole game is one wide card laid out as a 2-column grid */
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    text-align: center;
+    width: min(94%, 780px);
+    margin: clamp(8px, 2vh, 24px) auto;
+    padding: clamp(14px, 2.5vh, 26px) clamp(14px, 4vw, 32px);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: pop-in 0.6s ease both;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(8px, 1.4vh, 12px);
+    align-items: stretch;
+}
+
+/* ===== Headings ===== */
+
+h1, h2, h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #fde68a, #fca5a5, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+h3 {
+    padding: 10px 12px;
+    font-size: clamp(0.8rem, 2.8vw, 0.98rem);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 14px;
+}
+
+/* ===== Play button ===== */
+
+button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    cursor: pointer;
+    border: none;
+    padding: 12px 44px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(239, 68, 68, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 30px rgba(239, 68, 68, 0.6);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+/* ===== Result lines ===== */
+
+p {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: clamp(0.9rem, 3.2vw, 1rem);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    animation: slide-up 0.35s ease both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* hide empty paragraphs so there are no blank boxes */
+p:empty {
+    display: none;
+}
+
+/* Row: your choice | computer's choice */
+#humanChoice-el {
+    grid-column: 1;
+    border-left: 5px solid #60a5fa;
+}
+
+#computerChoice-el {
+    grid-column: 2;
+    border-left: 5px solid #f472b6;
+}
+
+/* Row: round result (full width) */
+#gameResult-el {
+    grid-column: 1 / -1;
+    font-weight: 700;
+    font-size: clamp(1rem, 3.6vw, 1.15rem);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* Row: your score | computer score */
+#humanScore-el,
+#computerScore-el {
+    font-weight: 700;
+}
+
+#humanScore-el {
+    grid-column: 1;
+    background: rgba(96, 165, 250, 0.25);
+}
+
+#computerScore-el {
+    grid-column: 2;
+    background: rgba(244, 114, 182, 0.25);
+}
+
+/* Game counter (small pill, centered) */
+#gameCount-el {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 6px 22px;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 999px;
+}
+
+/* ===== Game over: "Game Over" and final result, stacked ===== */
+
+#game-over-el {
+    grid-column: 1 / -1;
+    font-size: clamp(1rem, 3.6vw, 1.3rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fecaca;
+    background: rgba(239, 68, 68, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+#gameFinalResult {
+    grid-column: 1 / -1;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 800;
+    color: #052e16;
+    background: linear-gradient(135deg, #6ee7b7, var(--win));
+    box-shadow: 0 10px 28px rgba(52, 211, 153, 0.45);
+    animation: pop-in 0.5s ease both;
+}
+
+/* ===== Animations ===== */
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Short screens (small laptops): tighten a bit more ===== */
+
+@media (max-height: 640px) {
+    h2 {
+        display: none;
+    }
+
+    h3 {
+        padding: 8px 10px;
+    }
+
+    p {
+        padding: 8px 12px;
+    }
+
+    button {
+        padding: 10px 40px;
+    }
+}
+
+/* ===== Small phones ===== */
+
+@media (max-width: 420px) {
+    body {
+        border-radius: 18px;
+    }
+
+    p {
+        padding: 8px 8px;
+        font-size: 0.85rem;
+    }
+
+    #humanChoice-el,
+    #computerChoice-el {
+        border-left-width: 4px;
+    }
+
+    #game-over-el {
+        letter-spacing: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
