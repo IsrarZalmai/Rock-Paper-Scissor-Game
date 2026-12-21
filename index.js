@@ -1,69 +1,55 @@
-let playGameBtn = document.getElementById("play-btn") 
-let humanChoiceEl = document.getElementById("humanChoice-el");
-let computerChoiceEl = document.getElementById("computerChoice-el");
-let gameResultEl = document.getElementById("gameResult-el");
-let game_options = ["rock", "paper", "scissor"];
-let computer_random_choice = "";
-let user_choice = "";
-let user_scoreEl = document.getElementById("humanScore-el")
-let computer_scoreEl = document.getElementById("computerScore-el")
-let gameOverEl = document.getElementById("game-over-el")
-let gameFinalResultEl = document.getElementById("gameFinalResult")
-let gameCountEl = document.getElementById("gameCount-el")
+const playGameBtn = document.getElementById("play-btn") 
+const humanChoiceEl = document.getElementById("humanChoice-el");
+const computerChoiceEl = document.getElementById("computerChoice-el");
+const gameResultEl = document.getElementById("gameResult-el");
+const gameOptions = ["rock", "paper", "scissor"];
+let computerRandomChoice = "";
+let userChoice = "";
+const userScoreEl = document.getElementById("humanScore-el")
+const computerScoreEl = document.getElementById("computerScore-el")
+const gameOverEl = document.getElementById("game-over-el")
+const gameFinalResultEl = document.getElementById("gameFinalResult")
+const gameCountEl = document.getElementById("gameCount-el")
+const beats = { rock: "scissor", paper: "rock", scissor: "paper"};
 let userScore = 0
 let computerScore = 0
 let gameRound = 0
 function playGame() {
-    humanChoiceEl.innerHTML = ""
-    computerChoiceEl.innerHTML = ""
-    gameResultEl.innerHTML = ""
-    gameFinalResultEl.innerHTML = ""
-    gameOverEl.innerHTML = ""
+    userChoice = prompt("What is your choice?");
+    if (userChoice === null) {
+        return
+    }
+    let userChoiceLowerCase = userChoice.trim().toLowerCase()
+    if (!gameOptions.includes(userChoiceLowerCase)) {
+        alert("Wrong input. Please write either (rock, paper, scissor)")
+        return
+    }
+    humanChoiceEl.textContent = ""
+    computerChoiceEl.textContent = ""
+    gameResultEl.textContent = ""
+    gameFinalResultEl.textContent = ""
+    gameOverEl.textContent = ""
+    playGameBtn.textContent = "Play"
     gameRound += 1
     if (gameRound < 6 ) {
-        user_choice = prompt("What is your choice");
-        if (user_choice === null) {
-            gameRound -= 1
+        computerRandomChoice = Math.floor(Math.random() * 3);
+        const computerChoice = gameOptions[computerRandomChoice]
+        humanChoiceEl.textContent = "Your choice: " +  userChoiceLowerCase;
+        computerChoiceEl.textContent = "Robot's choice: " +  computerChoice;
+        if (userChoiceLowerCase === computerChoice) {
+            gameResultEl.textContent = "Draw Game"
         }
-        let user_choice_lowerCase = user_choice.toLowerCase()
-        computer_random_choice = Math.floor(Math.random() * 3);
-        humanChoiceEl.innerHTML = "Your choice: " +  user_choice_lowerCase;
-        computerChoiceEl.innerHTML = "Computer's choice: " +  game_options[computer_random_choice];
-        if (user_choice_lowerCase === game_options[computer_random_choice]) {
-        gameResultEl.innerHTML = "Draw Game"
-        }
-        else if (user_choice_lowerCase === "rock" && game_options[computer_random_choice] === "paper"){
-            gameResultEl.innerHTML = "Paper beats Rock. Computer Won."
-            computerScore += 1 
-        }
-        else if (user_choice_lowerCase === "rock" && game_options[computer_random_choice] === "scissor"){
-            gameResultEl.innerHTML = "Rock bests Scissor. You Won."
+        else if (beats[userChoiceLowerCase] === computerChoice ){
+            gameResultEl.textContent = `${userChoice} beats ${computerChoice}. You Won`
             userScore += 1 
         }
-        else if (user_choice_lowerCase === "scissor" && game_options[computer_random_choice] === "paper"){
-            gameResultEl.innerHTML = "Scissor bests Paper. You Won."
-            userScore += 1
-        }
-        else if (user_choice_lowerCase === "scissor" && game_options[computer_random_choice] === "rock"){
-            gameResultEl.innerHTML = "Rock bests Scissor. Computer Won."
-            computerScore += 1
-        }
-        else if (user_choice_lowerCase === "paper" && game_options[computer_random_choice] === "rock"){
-            gameResultEl.innerHTML = "Papers bests Rock. You Won."
-            userScore += 1
-        }
-        else if (user_choice_lowerCase === "paper" && game_options[computer_random_choice] === "scissor"){
-            gameResultEl.innerHTML = "Papers bests Rock. Computer Won."
-            computerScore += 1
-        }
-        else {
-            alert("Wrong input. Please write either (rock, paper, scissor)")
-            gameRound -= 1
-            playGame()
+        else if (beats[computerChoice] === userChoiceLowerCase ){
+            gameResultEl.textContent = `${computerChoice} beats ${userChoiceLowerCase}. Robot Won`
+            computerScore += 1 
         }
         gameCountEl.innerHTML = `Game: ${gameRound} / 5`
-        user_scoreEl.innerHTML = "Your score: " + userScore
-        computer_scoreEl.innerHTML = "Computer score: " + computerScore
+        userScoreEl.innerHTML = "Your score: " + userScore
+        computerScoreEl.innerHTML = "Robot's score: " + computerScore
         if (gameRound === 5) {
             gameRound = 0
             playGameBtn.textContent = "Play Again"
@@ -75,7 +61,7 @@ function playGame() {
                 gameFinalResultEl.innerHTML = "You Won"
             }
             else {
-                gameFinalResultEl.innerHTML = "Computer Won"
+                gameFinalResultEl.innerHTML = "Robot Won"
             }
             userScore = 0
             computerScore = 0
